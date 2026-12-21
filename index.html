@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html translate="no" lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="무한대로 · 이완수의 천체사진">
 <meta property="og:type" content="website">
 <meta property="og:description" content="크리스마스 트리 성단의 별 거리 지도와 비행 영상">
@@ -16,17 +16,12 @@
 <p>화면 가운데 밝은 빛을 향해 뻗어 있는 어두운 삼각형이 원뿔성운입니다. 같은 영역을 서로 다른 색으로 보정했습니다.</p>
 <p class="spec">FMA230　 /　 RedCat　 /　 Optolong L-eXtreme</p></section>
 <section id="atlas"><small>02　 /　 GAIA</small><h2>별까지 얼마나 멀까요?</h2>
-<p>숫자는 지구에서 별까지의 추정 거리입니다. 사진을 확대하면 더 많은 별이 나타납니다.</p>
-<div id="panel"><div class="tools"><button id="minus" aria-label="축소">−</button><button id="plus" aria-label="확대">＋</button><button id="reset">전체</button><button id="toggle" aria-pressed="true">거리 숨기기</button><button id="wide">크게 보기</button></div>
-<canvas id="sky" aria-label="크리스마스 트리 성단의 별 거리 지도"></canvas>
-<div class="legend"><span>단위　광년</span><i>500 미만</i><i>500–999</i><i>1,000–1,499</i><i>1,500–1,999</i><i>2,000 이상</i></div>
-</div>
-<p>마우스 휠 또는 두 손가락으로 확대하고, 드래그해 이동하세요. 별 옆의 숫자를 누르면 해당 별이 중앙에 표시됩니다.</p>
-<details><summary>별 5,176개의 거리를 추정한 방법</summary><p>촬영한 별과 Gaia DR3 목록을 대조하고 연주시차로 거리를 추정했습니다. 이 지도에 담은 별은 약 106~2,509광년 거리에 있습니다. 측정 오차가 있어 실제 거리는 달라질 수 있습니다. 화면에서는 숫자가 겹치지 않도록 일부만 표시합니다.</p></details></section>
+<p>별 옆의 숫자는 지구에서 별까지의 추정 거리입니다. 단위는 광년입니다.</p><p><a href="NGC2264-Atlas.html" target="_blank" rel="noopener">별 거리 지도 크게 보기 ↗</a></p><iframe title="NGC 2264 별 5,176개의 거리" src="NGC2264-Atlas.html" style="width:100%;height:clamp(420px,65vw,85vh);border:0"></iframe><p>＋와 − 버튼이나 마우스 휠로 확대·축소하고, 사진을 끌어 이동하세요.</p><details><summary>별 5,176개의 거리를 추정한 방법</summary><p>촬영한 별과 Gaia DR3 목록을 대조하고 연주시차로 거리를 추정했습니다. 이 지도에 담은 별은 약 106~2,509광년 거리에 있습니다. 측정 오차가 있어 실제 거리는 달라질 수 있습니다.</p></details></section>
 <section id="film"><small>03　 /　 FLIGHT</small><h2>크리스마스 트리 여행</h2>
 <div class="films"><button data-film="blue" aria-pressed="true">푸른 성운</button><button data-film="green" aria-pressed="false">녹색 성운</button><button data-film="cockpit" aria-pressed="false">조종석에서</button></div>
 <video id="movie" playsinline controls preload="none" poster="cover.jpg" src="blue.mp4"></video>
 <div class="meta"><span id="track">Deck the Halls</span><a id="download" download href="blue.mp4">영상 저장 ↓</a></div>
 <p>영상의 거리 표시는 비행 중인 가상 카메라를 기준으로 합니다. 별의 위치와 색은 촬영 자료에서 가져왔으며, 성운의 깊이와 별의 밝기 변화는 비행 장면을 위해 연출했습니다.</p></section></main>
 <footer>© 이완수　 /　 무한대로　 <a href="#top">맨 위로 ↑</a></footer>
-<script src="stars.js"></script><script src="gallery.js"></script></html>
+<script>const $=id=>document.getElementById(id);document.querySelectorAll('[data-film]').forEach(el=>el.onclick=()=>{let f=el.dataset.film,m=$('movie');m.pause();m.poster=f==='blue'?'cover.jpg':f+'.jpg';m.src=f+'.mp4';$('download').href=m.src;$('track').textContent={blue:'Deck the Halls',green:'Silent Night',cockpit:'Jingle Bells'}[f];document.querySelectorAll('[data-film]').forEach(b=>b.setAttribute('aria-pressed',b===el));m.load()})
+</script></html>
